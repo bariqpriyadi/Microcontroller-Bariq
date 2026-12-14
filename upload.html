@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src https://api.github.com; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a0f0d">
+<title>Upload · MICROCODES BARIQ ⚡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header><div class="wrap">
+<h1>MICROCODES BARIQ <span>⚡</span></h1>
+<p class="chant">SETRUM, SETRUM, SETRUM, ELEKTRO JAYA⚡⚡⚡</p>
+<p id="quip">Kode jalan di simulasi, gagal di board. Klasik ❤️⭐</p>
+<p class="doa">Bismillah semoga S.T. wkwkwkwk · <a href="./">Lihat arsip kode →</a></p>
+</div></header>
+
+<main class="wrap up">
+<section class="box">
+  <h2>Upload kode</h2>
+
+  <details class="box" id="acct">
+    <summary>Akun GitHub <span id="acctState">belum terhubung</span></summary>
+    <label for="token">Token GitHub</label>
+    <input type="password" id="token" autocomplete="off" placeholder="github_pat_…">
+    <small>Fine-grained token dengan akses ke repo ini, izin <i>Contents: Read and write</i>. Token laprak bisa dipakai kalau repo ini ditambahkan ke token itu.</small>
+    <label class="ck"><input type="checkbox" id="remember"> Ingat token di perangkat ini</label>
+    <label for="repo">Repo (pemilik/nama)</label>
+    <input type="text" id="repo" value="bariqpriyadi/Microcontroller-Bariq">
+  </details>
+
+  <div id="drop" tabindex="0" role="button" aria-label="Pilih atau taruh file zip atau file kode">
+    <div>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>
+      <b><span class="mouse">Taruh .zip atau file kode di sini</span><span class="touch">Ketuk untuk memilih file</span></b>
+      <small>.ino, .cpp, .h, .py, platformio.ini, atau zip satu project utuh.</small>
+    </div>
+  </div>
+  <div class="pickrow">
+    <button type="button" id="pickFolderBtn">Pilih folder project</button>
+  </div>
+  <input type="file" id="pick" multiple hidden>
+  <input type="file" id="pickFolder" webkitdirectory multiple hidden>
+
+  <div id="files"></div>
+
+  <label>Kategori</label>
+  <div class="tabs" id="kat" role="radiogroup" aria-label="Kategori"></div>
+  <div class="row">
+    <div>
+      <label for="grp" id="grpLabel">Board</label>
+      <select id="grp"></select>
+      <input type="text" id="grpNew" hidden style="margin-top:8px" aria-label="Nama grup baru">
+    </div>
+    <div>
+      <label for="proj">Nama project</label>
+      <input type="text" id="proj" placeholder="mis. Monitoring Suhu">
+    </div>
+  </div>
+  <div id="path"></div>
+
+  <label for="msg">Pesan commit</label>
+  <input type="text" id="msg" placeholder="Otomatis diisi">
+
+  <details class="box">
+    <summary>Opsi lanjutan</summary>
+    <label for="branch">Branch</label>
+    <input type="text" id="branch" placeholder="kosongkan = branch default">
+    <label class="ck"><input type="checkbox" id="junk" checked> Abaikan hasil build (.pio, build/, Debug/, Release/, __pycache__, .o, .elf, …)</label>
+    <label class="ck"><input type="checkbox" id="sync" checked> Hapus file lama di folder project ini yang sudah tidak ada di upload baru</label>
+  </details>
+
+  <button id="go" disabled>Push ke GitHub</button>
+  <div id="log" aria-live="polite"></div>
+</section>
+
+<section class="box">
+  <h2>Kode tersimpan <button type="button" class="sm" id="reload">Muat ulang</button></h2>
+  <div id="lib"><p class="muted">Memuat…</p></div>
+</section>
+</main>
+
+<footer>
+<div class="wrap fgrid">
+  <div><b class="fb">MICROCODES BARIQ ⚡</b><p>Ditulis dengan cinta, delay(1000), dan Serial.println("sampai sini") ❤️⭐</p><p id="stat"></p></div>
+  <div><b>Navigasi</b><a href="./">Arsip kode</a><a href="upload.html">Upload (khusus Bariq)</a><a href="https://bariqpriyadi.github.io/Laprak-Bariq/">PUSAT LAPRAK BARIQ</a><a href="https://github.com/bariqpriyadi/Microcontroller-Bariq" target="_blank" rel="noopener">Repo GitHub</a></div>
+  <div><b>Disclaimer</b><p>Kode di sini "works on my board". Kalau board-mu meledak, itu di luar tanggung jawab Bariq ❤️⭐ Cek dulu pin dan tegangannya.</p></div>
+</div>
+<div class="wrap fbot">© 2026 Bariq · SETRUM, SETRUM, SETRUM, ELEKTRO JAYA⚡⚡⚡</div>
+</footer>
+
+<script src="vendor/jszip.min.js"></script>
+<script src="js/common.js"></script>
+<script src="js/upload.js"></script>
+</body>
+</html>

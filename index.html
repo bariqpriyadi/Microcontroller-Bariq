@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src https://api.github.com https://raw.githubusercontent.com; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a0f0d">
+<title>MICROCODES BARIQ ⚡</title>
+<meta name="description" content="Kumpulan kode microcontroller Bariq: Arduino, ESP32, STM32, MicroPython. Dikelompokkan per board, mata kuliah, dan project.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/hljs-github-dark.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header><div class="wrap">
+<h1>MICROCODES BARIQ <span>⚡</span></h1>
+<p class="chant">SETRUM, SETRUM, SETRUM, ELEKTRO JAYA⚡⚡⚡</p>
+<p id="quip">Kode jalan di simulasi, gagal di board. Klasik ❤️⭐</p>
+<p class="doa">Bismillah semoga S.T. wkwkwkwk</p>
+</div></header>
+
+<main class="wrap">
+  <div id="home">
+    <div class="tabs" id="tabs" role="group" aria-label="Kategori"></div>
+    <input type="search" id="q" placeholder="Cari board, mata kuliah, atau project…" aria-label="Cari kode">
+    <div id="lib"><p class="muted">Memuat kode…</p></div>
+  </div>
+
+  <div id="view" hidden>
+    <div class="bar">
+      <button type="button" id="back">← Kembali</button>
+      <div class="ttl"><small id="vSub"></small><b id="vTitle"></b></div>
+      <div class="acts">
+        <button type="button" class="pri" id="dlZip">Unduh ZIP project</button>
+        <button type="button" id="copyLink">Salin link</button>
+        <a class="btn" id="gh" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <div class="ide">
+      <nav class="tree" id="tree" aria-label="Daftar file"></nav>
+      <div class="pane">
+        <div class="phead"><span id="fName"></span><span class="acts"><button type="button" id="copyCode">Salin kode</button><button type="button" id="dlFile">Unduh file</button></span></div>
+        <div id="fBody"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+<div class="wrap fgrid">
+  <div><b class="fb">MICROCODES BARIQ ⚡</b><p>Ditulis dengan cinta, delay(1000), dan Serial.println("sampai sini") ❤️⭐</p><p id="stat"></p></div>
+  <div><b>Navigasi</b><a href="./">Arsip kode</a><a href="upload.html">Upload (khusus Bariq)</a><a href="https://bariqpriyadi.github.io/Laprak-Bariq/">PUSAT LAPRAK BARIQ</a><a href="https://github.com/bariqpriyadi/Microcontroller-Bariq" target="_blank" rel="noopener">Repo GitHub</a></div>
+  <div><b>Disclaimer</b><p>Kode di sini "works on my board". Kalau board-mu meledak, itu di luar tanggung jawab Bariq ❤️⭐ Cek dulu pin dan tegangannya.</p></div>
+</div>
+<div class="wrap fbot">© 2026 Bariq · SETRUM, SETRUM, SETRUM, ELEKTRO JAYA⚡⚡⚡</div>
+</footer>
+
+<script src="vendor/jszip.min.js"></script>
+<script src="vendor/highlight.min.js"></script>
+<script src="vendor/arduino.min.js"></script>
+<script src="vendor/cmake.min.js"></script>
+<script src="vendor/armasm.min.js"></script>
+<script src="js/common.js"></script>
+<script src="js/arsip.js"></script>
+</body>
+</html>
