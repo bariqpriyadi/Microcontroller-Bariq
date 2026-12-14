@@ -48,19 +48,12 @@
 
   <div id="files"></div>
 
-  <label>Kategori</label>
-  <div class="tabs" id="kat" role="radiogroup" aria-label="Kategori"></div>
-  <div class="row">
-    <div>
-      <label for="grp" id="grpLabel">Board</label>
-      <select id="grp"></select>
-      <input type="text" id="grpNew" hidden style="margin-top:8px" aria-label="Nama grup baru">
-    </div>
-    <div>
-      <label for="proj">Nama project</label>
-      <input type="text" id="proj" placeholder="mis. Monitoring Suhu">
-    </div>
-  </div>
+  <label for="proj">Nama project</label>
+  <input type="text" id="proj" placeholder="mis. Monitoring Suhu" list="projList" autocomplete="off">
+  <datalist id="projList"></datalist>
+  <small id="projHint"></small>
+
+  <div class="row3" id="fields"></div>
   <div id="path"></div>
 
   <label for="msg">Pesan commit</label>

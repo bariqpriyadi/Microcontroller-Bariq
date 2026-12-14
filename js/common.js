@@ -1,12 +1,16 @@
 "use strict";
 // Bagian yang dipakai bersama oleh halaman arsip dan halaman upload.
+//
+// Struktur repo:
+//   Projects/<Nama-Project>/...   isi project
+//   data/projects.json            info tiap project: { "<Nama-Project>": { board, matkul, jenis } }
 const MC = (() => {
-  const KATS = [
-    { id: 'Board', label: 'Per board', grp: 'Board', ph: 'mis. ESP32' },
-    { id: 'Mata-Kuliah', label: 'Per mata kuliah', grp: 'Mata kuliah', ph: 'mis. Mikroprosesor' },
-    { id: 'Project', label: 'Per jenis project', grp: 'Jenis project', ph: 'mis. IoT' },
+  const ROOT = 'Projects', INDEX = 'data/projects.json';
+  const FIELDS = [
+    { id: 'board', label: 'Board', tab: 'Per board', ph: 'mis. ESP32' },
+    { id: 'matkul', label: 'Mata kuliah', tab: 'Per mata kuliah', ph: 'mis. Mikroprosesor' },
+    { id: 'jenis', label: 'Jenis project', tab: 'Per jenis project', ph: 'mis. IoT' },
   ];
-  const KAT_IDS = new Set(KATS.map(k => k.id));
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const enc = p => p.split('/').map(encodeURIComponent).join('/');
@@ -14,6 +18,8 @@ const MC = (() => {
   const slug = s => s.trim().replace(/\s+/g, '-').replace(/[^\p{L}\p{N}._-]/gu, '').replace(/-+/g, '-').replace(/^[-.]+|[-.]+$/g, '');
   const kb = n => n < 1024 ? n + ' B' : n < 1048576 ? (n / 1024).toFixed(1) + ' KB' : (n / 1048576).toFixed(1) + ' MB';
   const pick = a => a[Math.floor(Math.random() * a.length)];
+  // Nilai kategori: teks biasa, satu baris, maksimal 60 karakter
+  const clean = v => typeof v === 'string' ? v.replace(/[\u0000-\u001f]/g, '').replace(/\s+/g, ' ').trim().slice(0, 60) : '';
 
   // Jenis project ditebak dari file yang ada di dalamnya
   function detectType(rels) {
@@ -52,33 +58,48 @@ const MC = (() => {
   }
   const isImage = rel => /\.(png|jpe?g|gif|webp|bmp)$/i.test(rel);
 
-  // Susun isi repo menjadi kategori → grup → project → daftar file
-  function buildTree(tree) {
-    const g = {};
-    for (const k of KATS) g[k.id] = {};
+  // Daftar project dari isi repo, plus sha file indeks (kalau ada)
+  function buildProjects(tree) {
+    const projects = {};
+    let indexSha = null;
     for (const e of tree) {
       if (e.type !== 'blob') continue;
+      if (e.path === INDEX) { indexSha = e.sha; continue; }
       const p = e.path.split('/');
-      if (!KAT_IDS.has(p[0]) || p.length < 3) continue;
-      const grp = (g[p[0]][p[1]] ??= {});
-      if (p.length < 4) continue;
-      const x = (grp[p[2]] ??= { files: [], type: '', main: '' });
-      x.files.push({ path: e.path, rel: p.slice(3).join('/'), size: e.size || 0 });
+      if (p[0] !== ROOT || p.length < 3) continue;
+      const x = (projects[p[1]] ??= { files: [], type: '', main: '' });
+      x.files.push({ path: e.path, rel: p.slice(2).join('/'), size: e.size || 0 });
     }
-    for (const k in g) for (const gr in g[k]) for (const pr in g[k][gr]) {
-      const x = g[k][gr][pr], rels = x.files.map(f => f.rel);
+    for (const k in projects) {
+      const x = projects[k], rels = x.files.map(f => f.rel);
       x.files.sort((a, b) => a.rel.localeCompare(b.rel));
       x.type = detectType(rels);
       x.main = pickMain(rels);
     }
-    return g;
+    return { projects, indexSha };
   }
 
-  function stats(g) {
-    let p = 0;
-    for (const k in g) for (const gr in g[k]) p += Object.keys(g[k][gr]).length;
-    return p;
+  // Isi file indeks dibaca dengan hati-hati: hanya teks, hanya tiga kolom
+  function parseIndex(text) {
+    let raw = {};
+    try { raw = JSON.parse(text); } catch {}
+    const out = {};
+    if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
+      for (const [k, v] of Object.entries(raw)) {
+        if (!k || slug(k) !== k || !v || typeof v !== 'object') continue;
+        const o = {};
+        for (const f of FIELDS) { const c = clean(v[f.id]); if (c) o[f.id] = c; }
+        out[k] = o;
+      }
+    }
+    return out;
   }
+  function decodeBlob(b64) {
+    const bin = atob(b64.replace(/\n/g, ''));
+    return new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0)));
+  }
+  // Nilai yang sudah pernah dipakai untuk satu kolom, untuk isi dropdown
+  const values = (index, field) => [...new Set(Object.values(index).map(o => o[field]).filter(Boolean))].sort((a, b) => a.localeCompare(b));
 
   const QUIPS = [
     'Kode jalan di simulasi, gagal di board. Klasik ❤️⭐',
@@ -96,5 +117,5 @@ const MC = (() => {
     'Tersimpan rapi. Bariq makin produktif (katanya) ❤️⭐',
   ];
 
-  return { KATS, KAT_IDS, esc, enc, nice, slug, kb, pick, detectType, pickMain, langOf, isImage, buildTree, stats, QUIPS, DONE };
+  return { ROOT, INDEX, FIELDS, esc, enc, nice, slug, kb, pick, clean, detectType, pickMain, langOf, isImage, buildProjects, parseIndex, decodeBlob, values, QUIPS, DONE };
 })();
